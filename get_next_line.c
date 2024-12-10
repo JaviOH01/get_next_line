@@ -6,16 +6,20 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:37:16 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/05 11:04:49 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/10 11:23:15 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*read_line(int fd, char *linereaded, char *buffer)
+static char	*read_line(int fd, char *linereaded)
 {
-	int	readcheck;
+	char	*buffer;
+	int		readcheck;
 
+	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	if (!buffer)
+		return (NULL);
 	readcheck = 1;
 	while (!(ft_strchr(linereaded, '\n')) && readcheck != 0)
 	{
@@ -25,6 +29,7 @@ static char	*read_line(int fd, char *linereaded, char *buffer)
 			free(linereaded);
 			return (NULL);
 		}
+		buffer[BUFFER_SIZE] = 0;
 		linereaded = ft_strjoin(linereaded, buffer);
 	}
 	free(buffer);
@@ -87,20 +92,14 @@ static char	*set_line(char *linereaded)
 
 char	*get_next_line(int fd)
 {
-	char		*buffer;
 	char		*line;
 	static char	*linereaded = NULL;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
-	if (!buffer)
-		return (NULL);
-	buffer[BUFFER_SIZE] = 0;
-	linereaded = read_line(fd, linereaded, buffer);
+	linereaded = read_line(fd, linereaded);
 	if (!linereaded)
 		return (NULL);
-	buffer = NULL;
 	line = fill_line(linereaded);
 	linereaded = set_line(linereaded);
 	return (line);
