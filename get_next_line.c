@@ -6,7 +6,7 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:37:16 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/10 11:23:15 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/10 13:19:37 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static char	*read_line(int fd, char *linereaded)
 {
 	char	*buffer;
-	int		readcheck;
+	ssize_t	readcheck;
 
 	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
 	if (!buffer)
@@ -29,7 +29,7 @@ static char	*read_line(int fd, char *linereaded)
 			free(linereaded);
 			return (NULL);
 		}
-		buffer[BUFFER_SIZE] = 0;
+		buffer[readcheck] = 0;
 		linereaded = ft_strjoin(linereaded, buffer);
 	}
 	free(buffer);

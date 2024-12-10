@@ -6,7 +6,7 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:38:06 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/03 14:23:39 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/10 13:59:08 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,25 +38,6 @@ size_t	ft_strlen(char *s)
 		i++;
 	return (i);
 }
-
-/* void	*ft_memcpy(void *dest, void *src, size_t n)
-{
-	const unsigned char	*asrc;
-	unsigned char		*bdest;
-	size_t				i;
-
-	i = 0;
-	if (dest == NULL && src == NULL)
-		return (NULL);
-	asrc = (const unsigned char *) src;
-	bdest = (unsigned char *) dest;
-	while (i < n)
-	{
-		bdest[i] = asrc[i];
-		i++;
-	}
-	return (dest);
-} */
 
 char	*ft_strjoin(char *str1, char *str2)
 {
