@@ -6,7 +6,7 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:37:16 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/10 13:19:37 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/11 16:37:08 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ static char	*read_line(int fd, char *linereaded)
 		if (readcheck < 0)
 		{
 			free(linereaded);
+			free(buffer);
 			return (NULL);
 		}
 		buffer[readcheck] = 0;
