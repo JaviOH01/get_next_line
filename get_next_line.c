@@ -6,7 +6,7 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:37:16 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/11 16:37:08 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/12 12:51:23 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,25 +105,3 @@ char	*get_next_line(int fd)
 	linereaded = set_line(linereaded);
 	return (line);
 }
-
-/* #include <stdio.h>
-
-int	main(void)
-{
-	char		*s;
-	int			i;
-	int			fd;
-
-	fd = open("test", O_RDONLY);
-	i = 0;
-	while (i < 10)
-	{
-		s = get_next_line(fd);
-		printf("line [%02d]: %s", i, s);
-		free(s);
-		s = 0;
-		i++;
-	}
-	close(fd);
-	return (0);
-} */
