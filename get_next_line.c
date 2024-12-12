@@ -6,7 +6,7 @@
 /*   By: frorella <frorella@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 13:37:16 by frorella          #+#    #+#             */
-/*   Updated: 2024/12/12 12:51:23 by frorella         ###   ########.fr       */
+/*   Updated: 2024/12/12 13:12:54 by frorella         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static char	*set_line(char *linereaded)
 char	*get_next_line(int fd)
 {
 	char		*line;
-	static char	*linereaded = NULL;
+	static char	*linereaded;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
